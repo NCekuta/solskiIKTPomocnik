@@ -119,3 +119,16 @@ Ko je sprememba katere od teh datotek potrebna, najprej povej, kaj in zakaj žel
   ključi (`*.pem`, `*.key`). Gesla in žetoni nikoli ne sodijo v kodo ali konfiguracijo, samo v okoljske spremenljivke.
 - Ne izvajaj destruktivnih ukazov: `rm -rf`, `git push --force`, `git reset --hard`, `DROP DATABASE` ipd. Testi
   smejo spreminjati samo bazo `solski_ikt_test`.
+
+Omejitve so tehnično nastavljene v `.claude/settings.json` (`permissions`):
+
+- **deny:** branje `.env`, `backend/sql/local-*.sql`, `*.pem`, `*.key` in SSH ključev; `rm -rf`/`rm -r`,
+  `Remove-Item -Recurse`, `git push --force`/`-f`, `git reset --hard`, `git clean`.
+- **ask** (Claude Code vpraša za potrditev): urejanje zaščitenih datotek iz zgornjega seznama in `git push`.
+- **allow:** lint, testi ter `git status`/`diff`/`log` tečejo brez vprašanja.
+
+Pravila v `settings.json` niso popolna zaščita (npr. ukaz lahko skrivnost prebere na drug način), zato zgornja
+pravila veljajo tudi, kadar jih nastavitve ne ujamejo. Osebne izjeme sodijo v `.claude/settings.local.json` (ni v Gitu).
+
+**Hook:** po vsakem `Edit`/`Write` se zažene `.claude/hooks/lint_po_urejanju.py`, ki na spremenjeni `.py` datoteki
+požene `ruff check --fix`, na predlogi pa `djlint --lint`. Če hook javi napake, jih popravi takoj.

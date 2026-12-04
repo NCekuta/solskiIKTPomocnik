@@ -47,3 +47,6 @@ backend/sql/local-*.sql
 
 # --- Lokalni zapiski (navodila naloge) ---
 navodila.md
+
+# --- Osebne nastavitve Claude Code ---
+.claude/settings.local.json
