@@ -39,9 +39,9 @@
 
 - [x] T6.1 `mcp-server/README.md`: zagon, nastavitev, orodja, viri.
 - [x] T6.2 `README.md`: razdelek o MCP strežniku, `api.py` v »Zgradba kode«.
-- [ ] T6.3 Ročni koraki uporabnika (agentov račun, ključ, zagon) in demonstracija z agentom (M5); primer v README.
+- [x] T6.3 Ročni koraki uporabnika (agentov račun, ključ, zagon) in demonstracija z agentom (M5); primer v README.
 
 ## T7 Preverjanje in PR
 
-- [ ] T7.1 `ruff check backend mcp-server`, `djlint`, `pytest -rs`, `pytest mcp-server/tests`.
+- [x] T7.1 `ruff check backend mcp-server`, `djlint`, `pytest -rs`, `pytest mcp-server/tests`.
 - [ ] T7.2 PR prek GitHub MCP, CI zelen.

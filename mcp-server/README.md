@@ -83,4 +83,34 @@ python -m pytest backend/tests/test_api.py -rs   # API z bazo
 
 ## Primer uporabe z agentom
 
-_Dopolnjeno po demonstraciji._
+Izvedeno v Claude Code (Opus 5.5) na lokalni bazi, 4. 12. 2026. Naloga agentu:
+
+> Projektor v učilnici LAB12 ne prikazuje slike. Prijavi težavo, jo prevzemi, zapiši prvi korak obravnave in
+> preveri, da se pozna v statistiki.
+
+Agent je nalogo opravil z 8 klici orodij in branjem enega vira:
+
+| # | Klic | Rezultat |
+| --- | --- | --- |
+| 1 | vir `ikt://podatkovni-model` | Pravila: agent lahko komentira samo prijave, ki jih je oddal ali prevzel |
+| 2 | `statistika()` | Tekoči mesec (1.–4. 12. 2026): 0 prijav, 3 kosi opreme brez rezervacij |
+| 3 | `seznam_prijav()` | Ni prijav |
+| 4 | `seznam_opreme()` | Projektor (id 1) ni v LAB12, ampak v **F103** (učilnica id 2); agent je navedbo popravil, namesto da bi ugibal id |
+| 5 | `oddaj_prijavo(naslov="Projektor ne prikazuje slike", opis="…HDMI…", oprema_id=1, ucilnica_id=2)` | `{"id": 1, "sporocilo": "Prijava je oddana."}` |
+| 6 | `prevzemi_prijavo(id_prijave=1)` | `{"status": "v_obravnavi", "sporocilo": "Prijava je prevzeta."}` |
+| 7 | `dodaj_komentar(id_prijave=1, besedilo="Prvi korak: preverim HDMI kabel …")` | `{"id": 1, "sporocilo": "Komentar je dodan."}` |
+| 8 | `podrobnosti_prijave(id_prijave=1)` | Stanje `v_obravnavi`, odgovorni skrbnik agent, en komentar, časi v lokalnem času (`+01:00`) |
+| 9 | `statistika()` | 1 prijava; težave po opremi: Projektor 1; po učilnicah: F103 1 |
+
+Pri klicih 5–7 (pisalna orodja) je Claude Code vprašal za potrditev. Za preverjanje pravil je agent prijavo poskusil
+prevzeti še enkrat; API je zahtevo zavrnil in agent je dobil sporočilo:
+
+```text
+Error executing tool prevzemi_prijavo: API je zavrnil zahtevo (400): Prijavo je že prevzel drug skrbnik.
+```
+
+Prijava in komentar sta po tem vidna tudi v spletni aplikaciji (stran prijave #1), avtor je agentov račun.
+
+Primeri drugih nalog: »Kateri kos opreme je imel ta mesec največ težav in ali so njegove prijave še odprte?«
+(`statistika` → `seznam_prijav`), »Prevzemi vse nove prijave za projektor in jim dodaj komentar, da pridem jutri.«
+(`seznam_opreme` → `seznam_prijav(status="nova", oprema_id=…)` → `prevzemi_prijavo` → `dodaj_komentar`).
