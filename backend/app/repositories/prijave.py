@@ -39,13 +39,17 @@ def za_prijavitelja(k, id_uporabnika):
     return k.fetchall()
 
 
-def vse(k, status=None):
-    """Vse prijave, po želji samo v podanem stanju; najnovejše najprej."""
+def vse(k, status=None, id_opreme=None):
+    """Vse prijave, po želji samo v podanem stanju in/ali za podano opremo; najnovejše najprej."""
+    pogoji, parametri = [], []
     if status:
-        k.execute(OSNOVNA_POIZVEDBA + " WHERE p.status = %s ORDER BY p.ustvarjena_ob DESC, p.id DESC",
-                  (status,))
-    else:
-        k.execute(OSNOVNA_POIZVEDBA + " ORDER BY p.ustvarjena_ob DESC, p.id DESC")
+        pogoji.append("p.status = %s")
+        parametri.append(status)
+    if id_opreme:
+        pogoji.append("p.oprema_id = %s")
+        parametri.append(id_opreme)
+    where = " WHERE " + " AND ".join(pogoji) if pogoji else ""
+    k.execute(OSNOVNA_POIZVEDBA + where + " ORDER BY p.ustvarjena_ob DESC, p.id DESC", tuple(parametri))
     return k.fetchall()
 
 
