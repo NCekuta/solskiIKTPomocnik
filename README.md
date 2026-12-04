@@ -102,6 +102,8 @@ Testi z bazo uporabljajo ločeno bazo `solski_ikt_test` in jo pred vsakim testom
 | `backend/app/vloge.py` | Seznam vlog in njihovi nazivi |
 | `backend/app/admin.py` | Strani za administratorja (uporabniki) |
 | `backend/app/statistika.py` | Statistika uporabe opreme in težav za izbrano obdobje (US-12) |
+| `backend/app/api.py` | JSON API `/api/...` z API ključem za MCP strežnik ([ADR-0007](docs/adr/0007-api-kljuc-za-agentov-racun.md)) |
+| `mcp-server/` | MCP strežnik za uporabo aplikacije prek agenta ([navodila](mcp-server/README.md)) |
 | `backend/app/services/` | Poslovna pravila (npr. preverjanje podatkov novega računa) |
 | `backend/app/repositories/` | SQL-poizvedbe s parametri `%s` |
 | `backend/app/obrazci.py` | Obrazci Flask-WTF z zaščito CSRF |
@@ -142,6 +144,8 @@ navodila in konvencije, ponovljive postopke (skills), povratne informacije (lint
 
 4. V korenski mapi projekta zaženi `claude` (ali odpri panel Claude Code v VS Code) in potrdi zaupanje mapi.
 5. Preveri nastavitev: `/mcp` mora prikazati strežnik `github` kot povezan, `/hooks` pa hook `PostToolUse`.
+6. Neobvezno, za uporabo aplikacije prek agenta: nastavi lasten MCP strežnik `ikt-pomocnik` po navodilih v
+   [mcp-server/README.md](mcp-server/README.md) (agentov račun, API ključ, zagnan backend).
 
 Agent ob zagonu sam prebere `CLAUDE.md` → `AGENTS.md`. Skill uporabi sam, ko opis ustreza nalogi, lahko pa ga pokličeš
 tudi ročno (`/nova-funkcionalnost`, `/pisanje-testov`). Nova funkcionalnost se razvija po specifikacijskem toku
@@ -157,7 +161,8 @@ tudi ročno (`/nova-funkcionalnost`, `/pisanje-testov`). Nova funkcionalnost se 
 | `.claude/hooks/lint_po_urejanju.py` | Hook: po vsakem urejanju zažene Ruff (`.py`) oz. djLint (predloge) za spremenjeno datoteko |
 | `.claude/skills/nova-funkcionalnost/` | Skill: nova stran ali končna točka skozi vse sloje (repozitorij → storitev → pot → predloga) |
 | `.claude/skills/pisanje-testov/` | Skill: testi po konvencijah projekta in predloga testnega modula `predloga_testa.py` |
-| `.mcp.json` | MCP strežnik `github` (PR-ji, issueji, GitHub Actions); žeton iz okoljske spremenljivke |
+| `.mcp.json` | MCP strežnika: `github` (PR-ji, issueji, GitHub Actions; žeton iz okoljske spremenljivke) in `ikt-pomocnik` |
+| `mcp-server/` | Lasten MCP strežnik `ikt-pomocnik`: 7 orodij in 2 vira nad JSON API-jem aplikacije ([README](mcp-server/README.md)) |
 | `docs/` | Dokumentacija projekta: uporabniške zgodbe, podatkovni model, arhitektura, ADR-ji, wireframi |
 | `docs/specs/NNN-<ime>/` | Specifikacija, načrt in naloge posamezne funkcionalnosti (`spec.md`, `plan.md`, `tasks.md`) |
 | `.claude/settings.local.json` | Osebne nastavitve posameznika (ni v Gitu) |

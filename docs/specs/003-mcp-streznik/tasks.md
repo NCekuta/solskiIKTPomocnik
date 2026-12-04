@@ -37,8 +37,8 @@
 
 ## T6 Dokumentacija in demonstracija
 
-- [ ] T6.1 `mcp-server/README.md`: zagon, nastavitev, orodja, viri.
-- [ ] T6.2 `README.md`: razdelek o MCP strežniku, `api.py` v »Zgradba kode«.
+- [x] T6.1 `mcp-server/README.md`: zagon, nastavitev, orodja, viri.
+- [x] T6.2 `README.md`: razdelek o MCP strežniku, `api.py` v »Zgradba kode«.
 - [ ] T6.3 Ročni koraki uporabnika (agentov račun, ključ, zagon) in demonstracija z agentom (M5); primer v README.
 
 ## T7 Preverjanje in PR
