@@ -128,3 +128,11 @@ class ObrazecPrerazporeditev(FlaskForm):
     # Izbire (aktivni skrbniki) se nastavijo v poti.
     skrbnik_id = SelectField("Novi odgovorni skrbnik", coerce=int)
     potrdi = SubmitField("Prerazporedi")
+
+
+class ObrazecKomentar(FlaskForm):
+    """Nov komentar pri prijavi (US-09). Dolžino preveri še storitev komentarjev."""
+    besedilo = TextAreaField("Nov komentar", filters=[_ocisti],
+                             validators=[DataRequired("Vnesi besedilo komentarja."),
+                                         Length(max=2000, message="Komentar je lahko dolg največ 2000 znakov.")])
+    potrdi = SubmitField("Dodaj komentar")

@@ -23,18 +23,18 @@
 
 ## T4 Obrazec (`plan.md` §4)
 
-- [ ] T4.1 `backend/app/obrazci.py`: `ObrazecKomentar` (`besedilo`, `potrdi`).
+- [x] T4.1 `backend/app/obrazci.py`: `ObrazecKomentar` (`besedilo`, `potrdi`).
 
 ## T5 Poti (`plan.md` §5)
 
-- [ ] T5.1 `backend/app/prijave.py` `podrobnosti`: prebere komentarje, poda `komentarji`, `komentar`, `lahko_komentira`.
-- [ ] T5.2 Nova pot `POST /prijave/<id_prijave>/komentarji` (`komentar`): validacija, storitev, flash, preusmeritev na `#komentarji`.
-- [ ] T5.3 Docstring modula dopolnjen z `(US-09)`.
+- [x] T5.1 `backend/app/prijave.py` `podrobnosti`: prebere komentarje, poda `komentarji`, `komentar`, `lahko_komentira`.
+- [x] T5.2 Nova pot `POST /prijave/<id_prijave>/komentarji` (`komentar`): validacija, storitev, flash, preusmeritev na `#komentarji`.
+- [x] T5.3 Docstring modula dopolnjen z `(US-09)`.
 
 ## T6 Predloga (`plan.md` §6)
 
-- [ ] T6.1 `frontend/templates/prijave/podrobnosti.html`: razdelek `#komentarji` s seznamom ali »Ni komentarjev.«
-- [ ] T6.2 Obrazec za `lahko_komentira`; obvestilo pri rešeni prijavi.
+- [x] T6.1 `frontend/templates/prijave/podrobnosti.html`: razdelek `#komentarji` s seznamom ali »Ni komentarjev.«
+- [x] T6.2 Obrazec za `lahko_komentira`; obvestilo pri rešeni prijavi.
 
 ## T7 Testi (`plan.md` §7, skill `pisanje-testov`)
 

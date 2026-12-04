@@ -88,4 +88,30 @@
     </section>
     {% endif %}
   </div>
+
+  <section class="kartica" id="komentarji">
+    <h2>Komentarji</h2>
+    {% if komentarji %}
+      <ul class="komentarji">
+        {% for kom in komentarji %}
+          <li>
+            <div class="komentar-glava">{{ kom.avtor_ime }} {{ kom.avtor_priimek }} · {{ kom.ustvarjen_ob | cas }}</div>
+            <p class="besedilo">{{ kom.besedilo }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="prazno">Ni komentarjev.</p>
+    {% endif %}
+
+    {% if lahko_komentira %}
+      <form method="post" action="{{ url_for('prijave.komentar', id_prijave=prijava.id) }}" novalidate>
+        {{ komentar.hidden_tag() }}
+        {{ m.polje(komentar.besedilo, rows=3, maxlength=2000, placeholder="Dodatne informacije o težavi") }}
+        {{ komentar.potrdi(class="gumb") }}
+      </form>
+    {% elif prijava.status == "resena" %}
+      <p class="namig">Prijava je rešena, novih komentarjev ni mogoče dodati.</p>
+    {% endif %}
+  </section>
 {% endblock %}
