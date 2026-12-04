@@ -85,6 +85,14 @@ vedno navedi število uspešnih, padlih in preskočenih testov. V CI (job `test`
 - `nova-funkcionalnost`: nova stran ali končna točka skozi vse sloje (repozitorij → storitev → obrazec → pot → predloga).
 - `pisanje-testov`: testi po konvencijah projekta (fixture, kaj testirati) in predloga testnega modula.
 
+## MCP (`.mcp.json`)
+
+- `github`: oddaljeni GitHub MCP strežnik (repozitorij, issueji, pull requesti, GitHub Actions). Uporabi ga za
+  odpiranje PR-jev, branje issueov in preverjanje, ali je cevovod CI zelen. Repozitorij je `NCekuta/solskiIKTPomocnik`
+  (fork od `hmerih22/solskiIKTPomocnik`); PR-je odpiraj vedno v `NCekuta/solskiIKTPomocnik`, veja `main`.
+- Žeton se prebere iz okoljske spremenljivke `GITHUB_PERSONAL_ACCESS_TOKEN` in ni zapisan v repozitoriju.
+- Združevanje PR-ja prek MCP je prepovedano (deny), spreminjanje datotek neposredno na GitHubu pa zahteva potrditev.
+
 ## Git
 
 - Nikoli ne delaj neposredno na `main`. Ime veje je `<tip>/<kratek-opis>`, tip pa je `feat`, `fix`, `docs`, `test` ali `ci`.
