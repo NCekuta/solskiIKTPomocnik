@@ -32,7 +32,7 @@ vedno navedi število uspešnih, padlih in preskočenih testov. V CI (job `test`
 | Pot | Vsebina |
 | --- | --- |
 | `backend/app/__init__.py` | `create_app()`, registracija blueprintov, strani z napakami |
-| `backend/app/{auth,oprema,rezervacije,prijave,admin}.py` | Poti (Flask blueprinti): tanke, brez SQL in poslovnih pravil |
+| `backend/app/{auth,oprema,rezervacije,prijave,statistika,admin}.py` | Poti (Flask blueprinti): tanke, brez SQL in poslovnih pravil |
 | `backend/app/services/` | Poslovna pravila, preverjanje pravic, transakcije |
 | `backend/app/repositories/` | Samo SQL-poizvedbe, ena datoteka na tabelo |
 | `backend/app/obrazci.py` | Obrazci Flask-WTF (CSRF) |
@@ -101,6 +101,7 @@ vedno navedi število uspešnih, padlih in preskočenih testov. V CI (job `test`
 - Nikoli ne delaj neposredno na `main`. Ime veje je `<tip>/<kratek-opis>`, tip pa je `feat`, `fix`, `docs`, `test` ali `ci`.
 - Sporočilo commita: `<tip>: kratek opis v slovenščini (#številka-issuea)`, npr. `fix: ukaz za zagon v railpack.json (#13)`.
 - Spremembe pridejo v `main` samo prek pull requesta, ko so `lint`, `build` in `test` zeleni. Agent PR-ja ne združi sam.
+- Pred pushem na obstoječo vejo prek GitHub MCP preveri, ali je njen PR še odprt. Po mergeu ustvari novo vejo iz `main`.
 
 ## Pred oddajo spremembe (obvezno)
 

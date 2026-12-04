@@ -46,11 +46,12 @@
 
 ## T8 Dokumentacija in nastavitve agenta (`plan.md` §9, `AGENTS.md` potrjen)
 
-- [ ] T8.1 `README.md`: `statistika.py` v »Zgradba kode«.
-- [ ] T8.2 `AGENTS.md`: modul `statistika` v strukturi; pravilo za push po mergeu v razdelku Git.
+- [x] T8.1 `README.md`: `statistika.py` v »Zgradba kode«.
+- [x] T8.2 `AGENTS.md`: modul `statistika` v strukturi; pravilo za push po mergeu v razdelku Git.
+- [x] T8.3 Skill `nova-funkcionalnost`: `InputRequired` za polja z obliko, obrazec GET brez CSRF, vmesne napake hooka pri uvozih (ugotovljeno med delom).
 
 ## T9 Preverjanje in PR
 
-- [ ] T9.1 `ruff check backend`, `djlint frontend/templates --lint`, `pytest -rs` lokalno (število preskočenih navedeno).
+- [x] T9.1 `ruff check backend`, `djlint frontend/templates --lint`, `pytest -rs` lokalno (število preskočenih navedeno).
 - [ ] T9.2 Push in PR prek GitHub MCP; opis: orodje in model, uporabljena skilla, število popravkov agenta, kaj je bilo dodano v `AGENTS.md`/skille.
 - [ ] T9.3 CI (`lint`, `build`, `test`) zelen; preverjeno prek GitHub MCP.
