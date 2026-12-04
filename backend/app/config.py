@@ -35,4 +35,7 @@ def nalozi_nastavitve():
         "DB_NAME": os.environ["DB_NAME"],
         "DB_USER": os.environ["DB_USER"],
         "DB_PASSWORD": os.environ["DB_PASSWORD"],
+        # Neobvezno: API za MCP strežnik (ADR-0007). Prazen ključ pomeni, da je API izklopljen.
+        "API_KLJUC": os.environ.get("API_KLJUC", ""),
+        "API_UPORABNIK": os.environ.get("API_UPORABNIK", ""),
     }

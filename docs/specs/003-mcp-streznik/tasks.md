@@ -7,14 +7,14 @@
 ## T1 Odločitev in nastavitve (`plan.md` A1, A2)
 
 - [x] T1.1 `docs/adr/0007-api-kljuc-za-agentov-racun.md`.
-- [ ] T1.2 `backend/app/config.py`: neobvezna `API_KLJUC` in `API_UPORABNIK`; `.env.example` z navodilom.
+- [x] T1.2 `backend/app/config.py`: neobvezna `API_KLJUC` in `API_UPORABNIK`; `.env.example` z navodilom.
 
 ## T2 API (`plan.md` A3)
 
-- [ ] T2.1 `repositories/prijave.py`: neobvezen filter `id_opreme` v `vse`.
-- [ ] T2.2 `backend/app/api.py`: blueprint `/api`, `zahteva_api_kljuc`, JSON napake, branje telesa.
-- [ ] T2.3 Končne točke: oprema, učilnice, prijave (seznam, podrobnosti, oddaja, prevzem, komentar), statistika.
-- [ ] T2.4 `__init__.py`: registracija blueprinta in izvzetje iz CSRF.
+- [x] T2.1 `repositories/prijave.py`: neobvezen filter `id_opreme` v `vse`.
+- [x] T2.2 `backend/app/api.py`: blueprint `/api`, preverjanje ključa v `before_request`, JSON napake, branje telesa.
+- [x] T2.3 Končne točke: oprema, učilnice, prijave (seznam, podrobnosti, oddaja, prevzem, komentar), statistika.
+- [x] T2.4 `__init__.py`: registracija blueprinta in izvzetje iz CSRF.
 
 ## T3 Testi API (skill `pisanje-testov`)
 
