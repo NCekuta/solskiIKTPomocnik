@@ -35,14 +35,14 @@
 
 ## T7 Testi (`plan.md` §8, skill `pisanje-testov`)
 
-- [ ] T7.1 `backend/tests/test_statistika.py`: pomočniki `_lokalno`, `_rezervacija`, `_prijava`, `_statistika`.
-- [ ] T7.2 K1: dostop skrbnika in administratorja, učitelj 403, neprijavljen 302, meni, obrnjen interval, `Prepovedano` v storitvi.
-- [ ] T7.3 K2: štetje rezervacij (aktivne, preklicane, začetek pred obdobjem), oprema z 0, vrstni red.
-- [ ] T7.4 K3: razčlenitev prijav po opremi in učilnicah, skupno enkrat, učilnica prijave.
-- [ ] T7.5 K4: povprečni čas reševanja (rešene v obdobju, odprte in kasneje rešene izključene).
-- [ ] T7.6 K5: prazno obdobje → števci 0 in »Ni podatkov«.
-- [ ] T7.7 K6: meje obdobja v poletnem in zimskem času, neveljaven datum, leto 1, privzeto obdobje.
-- [ ] T7.8 `oblikuj_trajanje` (brez baze).
+- [x] T7.1 `backend/tests/test_statistika.py`: pomočniki `_utc`, `_rezervacija`, `_prijava`, `_statistika`, `_stran`, `_stevec`.
+- [x] T7.2 K1: dostop skrbnika in administratorja, učitelj 403, neprijavljen 302, meni, obrnjen interval, `Prepovedano` v storitvi.
+- [x] T7.3 K2: štetje rezervacij (aktivne, preklicane, začetek pred obdobjem), oprema z 0, vrstni red.
+- [x] T7.4 K3: razčlenitev prijav po opremi in učilnicah, skupno enkrat, učilnica prijave.
+- [x] T7.5 K4: povprečni čas reševanja (rešene v obdobju, odprte in kasneje rešene izključene).
+- [x] T7.6 K5: prazno obdobje → števci 0 in »Ni podatkov«.
+- [x] T7.7 K6: meje obdobja v poletnem in zimskem času, neveljaven datum, leto 1, privzeto obdobje.
+- [x] T7.8 `oblikuj_trajanje` (brez baze).
 
 ## T8 Dokumentacija in nastavitve agenta (`plan.md` §9, `AGENTS.md` potrjen)
 

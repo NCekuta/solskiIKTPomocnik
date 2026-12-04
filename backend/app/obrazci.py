@@ -10,7 +10,7 @@ zavrne tudi vnos, ki vsebuje samo presledke.
 from flask_wtf import FlaskForm
 from wtforms import (BooleanField, DateField, DateTimeLocalField, EmailField, PasswordField, SelectField, StringField,
                      SubmitField, TextAreaField)
-from wtforms.validators import DataRequired, Length, Optional, Regexp
+from wtforms.validators import DataRequired, InputRequired, Length, Optional, Regexp
 
 from .vloge import NAZIVI_VLOG
 
@@ -131,30 +131,25 @@ class ObrazecPrerazporeditev(FlaskForm):
 
 
 class PoljeDatum(DateField):
-    """Datum (<input type="date">) s slovenskim sporočilom ob neveljavnem vnosu.
-
-    Prazno polje ni napaka oblike: sporočilo zanj da DataRequired, zato se ne podvoji.
-    """
+    """Datum (<input type="date">) s slovenskim sporočilom ob neveljavnem vnosu."""
 
     def __init__(self, label=None, validators=None, **kwargs):
         super().__init__(label, validators, invalid_value_message="Neveljaven datum.", **kwargs)
 
-    def process_formdata(self, valuelist):
-        if not valuelist or not valuelist[0].strip():
-            self.data = None
-            return
-        super().process_formdata(valuelist)
-
 
 class ObrazecObdobje(FlaskForm):
-    """Obdobje statistike (US-12): vključujoča datuma v lokalnem času."""
+    """Obdobje statistike (US-12): vključujoča datuma v lokalnem času.
+
+    InputRequired (in ne DataRequired) preverja surov vnos: prazno polje dobi sporočilo »Vnesi ...«,
+    neveljaven datum pa obdrži »Neveljaven datum.« (DataRequired bi ga prepisal).
+    """
 
     class Meta:
         # Obrazec GET samo bere podatke, zato CSRF ni potreben.
         csrf = False
 
-    od = PoljeDatum("Od", validators=[DataRequired("Vnesi začetni datum.")])
-    do = PoljeDatum("Do", validators=[DataRequired("Vnesi končni datum.")])
+    od = PoljeDatum("Od", validators=[InputRequired("Vnesi začetni datum.")])
+    do = PoljeDatum("Do", validators=[InputRequired("Vnesi končni datum.")])
     potrdi = SubmitField("Prikaži")
 
 
