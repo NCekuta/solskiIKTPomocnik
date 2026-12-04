@@ -7,31 +7,31 @@
 
 ## T1 Čas (`plan.md` §2)
 
-- [ ] T1.1 `backend/app/cas.py`: `danes_lokalno()` vrne današnji datum v Europe/Ljubljana.
+- [x] T1.1 `backend/app/cas.py`: `danes_lokalno()` vrne današnji datum v Europe/Ljubljana.
 
 ## T2 Repozitorij (`plan.md` §3)
 
-- [ ] T2.1 `repositories/rezervacije.py`: `stevilo_po_opremi(k, od, do)` (vsa oprema, `LEFT JOIN`, samo aktivne, začetek v `[od, do)`).
-- [ ] T2.2 `repositories/prijave.py`: `stevilo_oddanih`, `stevilo_po_opremi`, `stevilo_po_ucilnicah`, `cas_resevanja`.
+- [x] T2.1 `repositories/rezervacije.py`: `stevilo_po_opremi(k, od, do)` (vsa oprema, `LEFT JOIN`, samo aktivne, začetek v `[od, do)`).
+- [x] T2.2 `repositories/prijave.py`: `stevilo_oddanih`, `stevilo_po_opremi`, `stevilo_po_ucilnicah`, `cas_resevanja`.
 
 ## T3 Storitev (`plan.md` §4)
 
-- [ ] T3.1 `services/statistika.py`: `NAJMANJSI_DATUM`, `NAJVECJI_DATUM`, `privzeto_obdobje`, `meje_utc`, `oblikuj_trajanje`.
-- [ ] T3.2 `izracunaj(uporabnik, od, do)`: pravice (`Prepovedano`) → obseg datumov in obrnjen interval (`PoslovnaNapaka`) → poizvedbe v `transakcija()` → slovar.
+- [x] T3.1 `services/statistika.py`: `NAJMANJSI_DATUM`, `NAJVECJI_DATUM`, `privzeto_obdobje`, `meje_utc`, `oblikuj_trajanje`.
+- [x] T3.2 `izracunaj(uporabnik, od, do)`: pravice (`Prepovedano`) → obseg datumov in obrnjen interval (`PoslovnaNapaka`) → poizvedbe v `transakcija()` → slovar.
 
 ## T4 Obrazec (`plan.md` §5)
 
-- [ ] T4.1 `obrazci.py`: `PoljeDatum` (slovensko sporočilo, prazno brez podvojene napake) in `ObrazecObdobje` brez CSRF.
+- [x] T4.1 `obrazci.py`: `PoljeDatum` (slovensko sporočilo, prazno brez podvojene napake) in `ObrazecObdobje` brez CSRF.
 
 ## T5 Pot (`plan.md` §6)
 
-- [ ] T5.1 `backend/app/statistika.py`: blueprint `statistika`, `GET /statistika` z `@zahteva_vlogo("ikt_skrbnik")`, privzeto obdobje, validacija, `flash` ob `PoslovnaNapaka`.
-- [ ] T5.2 `backend/app/__init__.py`: blueprint v zanki registracije.
+- [x] T5.1 `backend/app/statistika.py`: blueprint `statistika`, `GET /statistika` z `@zahteva_vlogo("ikt_skrbnik")`, privzeto obdobje, validacija, `flash` ob `PoslovnaNapaka`.
+- [x] T5.2 `backend/app/__init__.py`: blueprint v zanki registracije.
 
 ## T6 Predloga (`plan.md` §7)
 
-- [ ] T6.1 `frontend/templates/statistika/pregled.html`: obrazec GET, števci, tri tabele, prazna stanja.
-- [ ] T6.2 `base.html`: povezava »Statistika« v skrbniškem delu menija (`ima_pot`).
+- [x] T6.1 `frontend/templates/statistika/pregled.html`: obrazec GET, števci, tri tabele, prazna stanja.
+- [x] T6.2 `base.html`: povezava »Statistika« v skrbniškem delu menija (`ima_pot`).
 
 ## T7 Testi (`plan.md` §8, skill `pisanje-testov`)
 
