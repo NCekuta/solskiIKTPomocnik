@@ -13,13 +13,13 @@
 
 ## T2 Repozitorij (`plan.md` §2)
 
-- [ ] T2.1 `backend/app/repositories/komentarji.py`: `za_prijavo(k, id_prijave)` z imenom avtorja, urejeno po `ustvarjen_ob, id`.
-- [ ] T2.2 Isti modul: `ustvari(k, id_prijave, id_avtorja, besedilo, cas)`, vrne `lastrowid`.
+- [x] T2.1 `backend/app/repositories/komentarji.py`: `za_prijavo(k, id_prijave)` z imenom avtorja, urejeno po `ustvarjen_ob, id`.
+- [x] T2.2 Isti modul: `ustvari(k, id_prijave, id_avtorja, besedilo, cas)`, vrne `lastrowid`.
 
 ## T3 Storitev (`plan.md` §3)
 
-- [ ] T3.1 `backend/app/services/komentarji.py`: `NAJVECJA_DOLZINA`, `je_udelezenec`, `lahko_komentira`.
-- [ ] T3.2 `dodaj(uporabnik, id_prijave, besedilo)`: preverjanje besedila → `zakleni` → obstoj → pravice (`Prepovedano`) → stanje (`PoslovnaNapaka`) → `ustvari`.
+- [x] T3.1 `backend/app/services/komentarji.py`: `NAJVECJA_DOLZINA`, `je_udelezenec`, `lahko_komentira`.
+- [x] T3.2 `dodaj(uporabnik, id_prijave, besedilo)`: preverjanje besedila → `zakleni` → obstoj → pravice (`Prepovedano`) → stanje (`PoslovnaNapaka`) → `ustvari`.
 
 ## T4 Obrazec (`plan.md` §4)
 
