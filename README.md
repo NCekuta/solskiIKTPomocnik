@@ -115,6 +115,45 @@ Testi z bazo uporabljajo ločeno bazo `solski_ikt_test` in jo pred vsakim testom
 | [06 – Wireframes](docs/06-wireframes.md) | Žični prikazi ključnih zaslonov |
 | [Arhitekturne odločitve (ADR)](docs/adr/) | Zapisi arhitekturnih odločitev po predlogi MADR |
 
+## Agentno programiranje
+
+Projekt je pripravljen za delo s kodirnim agentom **Claude Code** (model Claude Opus 5.5). Agent v repozitoriju najde
+navodila in konvencije, ponovljive postopke (skills), povratne informacije (lint, testi, hook) in dostop do GitHuba (MCP).
+
+### Zagon agenta na projektu
+
+1. Namesti Claude Code: razširitev **Claude Code** za VS Code ali CLI (PowerShell: `irm https://claude.ai/install.ps1 | iex`).
+2. Pripravi okolje projekta po razdelku [Namestitev in zagon](#namestitev-in-zagon-windows-powershell) (venv, `.env`, baza), da
+   agent lahko poganja lint in teste.
+3. Za GitHub MCP ustvari *fine-grained personal access token* samo za ta repozitorij (Contents, Pull requests, Issues:
+   read and write; Actions: read-only) in ga shrani v okoljsko spremenljivko, nato ponovno zaženi VS Code oz. terminal:
+
+   ```powershell
+   [Environment]::SetEnvironmentVariable("GITHUB_PERSONAL_ACCESS_TOKEN", "<žeton>", "User")
+   ```
+
+4. V korenski mapi projekta zaženi `claude` (ali odpri panel Claude Code v VS Code) in potrdi zaupanje mapi.
+5. Preveri nastavitev: `/mcp` mora prikazati strežnik `github` kot povezan, `/hooks` pa hook `PostToolUse`.
+
+Agent ob zagonu sam prebere `CLAUDE.md` → `AGENTS.md`. Skill uporabi sam, ko opis ustreza nalogi, lahko pa ga pokličeš
+tudi ročno (`/nova-funkcionalnost`, `/pisanje-testov`). Nova funkcionalnost se razvija po specifikacijskem toku
+`spec.md` → `plan.md` → `tasks.md` → implementacija → pull request.
+
+### Datoteke za agenta
+
+| Pot | Vsebina |
+| --- | --- |
+| `AGENTS.md` | Glavna navodila: ukazi, struktura, dokumentacija, konvencije, zaščitene datoteke, varnost |
+| `CLAUDE.md` | Samo `@AGENTS.md` (Claude Code prebere `CLAUDE.md`, ta pa vključi `AGENTS.md`) |
+| `.claude/settings.json` | Dovoljenja agenta (`allow`, `ask`, `deny`), hook in odobritev MCP strežnika |
+| `.claude/hooks/lint_po_urejanju.py` | Hook: po vsakem urejanju zažene Ruff (`.py`) oz. djLint (predloge) za spremenjeno datoteko |
+| `.claude/skills/nova-funkcionalnost/` | Skill: nova stran ali končna točka skozi vse sloje (repozitorij → storitev → pot → predloga) |
+| `.claude/skills/pisanje-testov/` | Skill: testi po konvencijah projekta in predloga testnega modula `predloga_testa.py` |
+| `.mcp.json` | MCP strežnik `github` (PR-ji, issueji, GitHub Actions); žeton iz okoljske spremenljivke |
+| `docs/` | Dokumentacija projekta: uporabniške zgodbe, podatkovni model, arhitektura, ADR-ji, wireframi |
+| `docs/specs/NNN-<ime>/` | Specifikacija, načrt in naloge posamezne funkcionalnosti (`spec.md`, `plan.md`, `tasks.md`) |
+| `.claude/settings.local.json` | Osebne nastavitve posameznika (ni v Gitu) |
+
 ## Način dela (GitHub Flow)
 
 Vse spremembe nastanejo na ločeni veji (npr. `razvoj2`) in se v `main` združijo prek pull requesta.
