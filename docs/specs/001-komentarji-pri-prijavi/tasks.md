@@ -56,5 +56,5 @@
 ## T9 Preverjanje in PR
 
 - [x] T9.1 `ruff check backend`, `djlint frontend/templates --lint`, `pytest -rs` lokalno (število preskočenih navedeno).
-- [ ] T9.2 Push in PR prek GitHub MCP; opis: orodje in model, uporabljena skilla, število popravkov agenta, kaj je bilo dodano v `AGENTS.md`/skille, navodilo za migracijo na Railwayu.
-- [ ] T9.3 CI (`lint`, `build`, `test`) zelen; preverjeno prek GitHub MCP.
+- [x] T9.2 Push in PR prek GitHub MCP; opis: orodje in model, uporabljena skilla, število popravkov agenta, kaj je bilo dodano v `AGENTS.md`/skille, navodilo za migracijo na Railwayu.
+- [x] T9.3 CI (`lint`, `build`, `test`) zelen; preverjeno prek GitHub MCP.
