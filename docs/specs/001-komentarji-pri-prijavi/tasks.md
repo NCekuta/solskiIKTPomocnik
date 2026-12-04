@@ -7,9 +7,9 @@
 
 ## T1 Baza (`plan.md` §1, potrjeno)
 
-- [ ] T1.1 `backend/sql/001-schema.sql`: razdelek »6. Komentar prijave« s tabelo `komentar_prijave`; tabela dodana v seznam v glavi.
-- [ ] T1.2 `backend/sql/002-komentar-prijave.sql`: migracija `CREATE TABLE IF NOT EXISTS komentar_prijave` z navodilom za zagon v glavi.
-- [ ] T1.3 `backend/tests/conftest.py`: `"komentar_prijave"` na začetek seznama `TABELE`.
+- [x] T1.1 `backend/sql/001-schema.sql`: razdelek »6. Komentar prijave« s tabelo `komentar_prijave`; tabela dodana v seznam v glavi.
+- [x] T1.2 `backend/sql/002-komentar-prijave.sql`: migracija `CREATE TABLE IF NOT EXISTS komentar_prijave` z navodilom za zagon v glavi.
+- [x] T1.3 `backend/tests/conftest.py`: `"komentar_prijave"` na začetek seznama `TABELE`.
 
 ## T2 Repozitorij (`plan.md` §2)
 

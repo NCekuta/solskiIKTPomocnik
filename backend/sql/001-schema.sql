@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Šolski IKT pomočnik – začetna shema baze (MySQL 8.4, InnoDB, utf8mb4)
--- Tabele: uporabnik, ucilnica, oprema, rezervacija, prijava_tezave
+-- Tabele: uporabnik, ucilnica, oprema, rezervacija, prijava_tezave, komentar_prijave
 --
 -- Skripta ne vsebuje USE, zato jo lahko izvedemo na glavni bazi
 -- (solski_ikt) ali na testni bazi (solski_ikt_test).
@@ -156,4 +156,24 @@ CREATE TABLE prijava_tezave (
     INDEX ix_prijava_status_ustvarjena (status, ustvarjena_ob),
     -- Delo odgovornega skrbnika.
     INDEX ix_prijava_skrbnik_status (skrbnik_id, status)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
+
+-- ---------------------------------------------------------------------
+-- 6. Komentar prijave (US-09)
+-- Obstoječo bazo posodobi migracija 002-komentar-prijave.sql.
+-- ---------------------------------------------------------------------
+CREATE TABLE komentar_prijave (
+    id            INT           NOT NULL AUTO_INCREMENT,
+    prijava_id    INT           NOT NULL,
+    avtor_id      INT           NOT NULL,
+    besedilo      VARCHAR(2000) NOT NULL,
+    ustvarjen_ob  DATETIME      NOT NULL DEFAULT (UTC_TIMESTAMP()),
+
+    CONSTRAINT pk_komentar_prijave PRIMARY KEY (id),
+    CONSTRAINT fk_komentar_prijava FOREIGN KEY (prijava_id) REFERENCES prijava_tezave (id),
+    CONSTRAINT fk_komentar_avtor FOREIGN KEY (avtor_id) REFERENCES uporabnik (id),
+    CONSTRAINT chk_komentar_besedilo CHECK (TRIM(besedilo) <> ''),
+
+    -- Komentarji prijave po času oddaje.
+    INDEX ix_komentar_prijava_ustvarjen (prijava_id, ustvarjen_ob, id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;

@@ -20,7 +20,7 @@ from app.db import transakcija
 
 TESTNA_BAZA = "solski_ikt_test"
 SKRIPTA_SHEME = Path(__file__).resolve().parents[1] / "sql" / "001-schema.sql"
-TABELE = ["prijava_tezave", "rezervacija", "oprema", "ucilnica", "uporabnik"]
+TABELE = ["komentar_prijave", "prijava_tezave", "rezervacija", "oprema", "ucilnica", "uporabnik"]
 GESLO = "geslo1234"
 
 
