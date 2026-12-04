@@ -38,15 +38,15 @@
 
 ## T7 Testi (`plan.md` §7, skill `pisanje-testov`)
 
-- [ ] T7.1 `backend/tests/test_komentarji.py`: fixture `podatki` in pomožna funkcija `_komentiraj`.
-- [ ] T7.2 K1: dovoljene vloge dodajo komentar (parametrizirano), administrator pri prijavi »nova«; drug učitelj in drug skrbnik → 403, nič shranjeno.
-- [ ] T7.3 K2: shranjeni podatki (prijava, avtor, čas, obrezano besedilo); prazno in samo presledki zavrnjeno.
-- [ ] T7.4 K3: vrstni red treh komentarjev; drug skrbnik vidi komentarje brez obrazca; drug učitelj → 403.
-- [ ] T7.5 K4: rešena prijava – komentarji vidni, obrazca ni, neposreden POST zavrnjen.
-- [ ] T7.6 K5: 2000 znakov uspe, 2001 zavrnjeno.
-- [ ] T7.7 K6: neobstoječa prijava → 404; neprijavljen → preusmeritev na `/prijava`.
-- [ ] T7.8 K7: sočasni zaključek – komentar čaka na zaklep in je nato zavrnjen.
-- [ ] T7.9 Zahteva 8: HTML v komentarju je ubežan.
+- [x] T7.1 `backend/tests/test_komentarji.py`: fixture `podatki` in pomožna funkcija `_komentiraj`.
+- [x] T7.2 K1: dovoljene vloge dodajo komentar (parametrizirano), administrator pri prijavi »nova«; drug učitelj in drug skrbnik → 403, nič shranjeno.
+- [x] T7.3 K2: shranjeni podatki (prijava, avtor, čas, obrezano besedilo); prazno in samo presledki zavrnjeno.
+- [x] T7.4 K3: vrstni red treh komentarjev; drug skrbnik vidi komentarje brez obrazca; drug učitelj → 403.
+- [x] T7.5 K4: rešena prijava – komentarji vidni, obrazca ni, neposreden POST zavrnjen.
+- [x] T7.6 K5: 2000 znakov uspe, 2001 zavrnjeno.
+- [x] T7.7 K6: neobstoječa prijava → 404; neprijavljen → preusmeritev na `/prijava`.
+- [x] T7.8 K7: sočasni zaključek – komentar čaka na zaklep in je nato zavrnjen.
+- [x] T7.9 Zahteva 8: HTML v komentarju je ubežan.
 
 ## T8 Dokumentacija (`plan.md` §8)
 
