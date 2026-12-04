@@ -24,10 +24,10 @@
 
 ## T4 MCP strežnik (`plan.md` B1)
 
-- [ ] T4.1 `mcp-server/requirements.txt`, `.env.example`, `viri/podatkovni-model.md`.
-- [ ] T4.2 `mcp-server/odjemalec.py`: HTTP odjemalec in pretvorba napak.
-- [ ] T4.3 `mcp-server/streznik.py`: 7 orodij z validacijo, 2 vira.
-- [ ] T4.4 `mcp-server/tests/test_streznik.py`: orodja in viri, validacija, napake, glava z ključem.
+- [x] T4.1 `mcp-server/requirements.txt`, `.env.example`, `viri/podatkovni-model.md`.
+- [x] T4.2 `mcp-server/odjemalec.py`: HTTP odjemalec in pretvorba napak.
+- [x] T4.3 `mcp-server/streznik.py`: 7 orodij z validacijo, 2 vira.
+- [x] T4.4 `mcp-server/tests/test_streznik.py`: orodja in viri, validacija, napake, glava z ključem.
 
 ## T5 Konfiguracija agenta in CI (`plan.md` B2)
 

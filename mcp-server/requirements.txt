@@ -1,0 +1,5 @@
+# Odvisnosti MCP strežnika (ločeno od korenskega requirements.txt, ki se namesti na Railway).
+# Namestitev v obstoječe okolje projekta: python -m pip install -r mcp-server/requirements.txt
+mcp==2.3.0
+python-dotenv==1.2.4
+pytest==9.2.0
