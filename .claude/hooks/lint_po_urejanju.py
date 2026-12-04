@@ -8,7 +8,7 @@ Claude Code skripti na standardni vhod pošlje JSON z opisom orodja
 
 Če ostanejo napake, jih skripta izpiše na stderr in konča s kodo 2:
 Claude Code takrat izpis vrne agentu, ki napako takoj popravi.
-Druge datoteke se preskočijo (koda 0). Skripta uporablja samo standardno knjižnico,
+Druge datoteke in datoteke zunaj projekta se preskočijo (koda 0). Skripta uporablja samo standardno knjižnico,
 orodja pa zažene s Pythonom iz venv/ projekta, kjer sta nameščena ruff in djlint.
 """
 
@@ -53,6 +53,9 @@ def main():
     datoteka = Path(pot)
     if not datoteka.is_absolute():
         datoteka = KOREN / datoteka
+    # Datoteke zunaj projekta (npr. začasne skripte) niso del kode projekta.
+    if not datoteka.resolve().is_relative_to(KOREN.resolve()):
+        return 0
     argumenti = ukaz_za(datoteka)
     if argumenti is None or not datoteka.exists():
         return 0

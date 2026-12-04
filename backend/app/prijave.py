@@ -1,4 +1,4 @@
-"""Prijave težav: oddaja in pregled (US-05) ter obravnava (US-06)."""
+"""Prijave težav: oddaja in pregled (US-05), obravnava (US-06) in komentarji (US-09)."""
 
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
@@ -6,11 +6,14 @@ from flask_login import current_user, login_required
 from .auth import zahteva_vlogo
 from .db import transakcija
 from .napake import PoslovnaNapaka
-from .obrazci import ObrazecPrazen, ObrazecPrerazporeditev, ObrazecPrijavaTezave, ObrazecResitev
+from .obrazci import (ObrazecKomentar, ObrazecPrazen, ObrazecPrerazporeditev, ObrazecPrijavaTezave,
+                      ObrazecResitev)
+from .repositories import komentarji as repo_komentarji
 from .repositories import oprema as repo_oprema
 from .repositories import prijave as repo_prijave
 from .repositories import ucilnice as repo_ucilnice
 from .repositories import uporabniki as repo_uporabniki
+from .services import komentarji as storitev_komentarjev
 from .services import prijave as storitev
 
 bp = Blueprint("prijave", __name__, url_prefix="/prijave")
@@ -85,6 +88,7 @@ def podrobnosti(id_prijave):
     with transakcija() as k:
         prijava = _najdi_ali_404(k, id_prijave)
         skrbniki = repo_uporabniki.aktivni_skrbniki(k) if current_user.je_administrator else []
+        komentarji = repo_komentarji.za_prijavo(k, id_prijave)
 
     prerazporeditev = ObrazecPrerazporeditev()
     prerazporeditev.skrbnik_id.choices = [(s["id"], f"{s['ime']} {s['priimek']}") for s in skrbniki]
@@ -92,7 +96,27 @@ def podrobnosti(id_prijave):
 
     return render_template("prijave/podrobnosti.html", prijava=prijava, prazen=ObrazecPrazen(),
                            resitev=ObrazecResitev(), prerazporeditev=prerazporeditev,
-                           lahko_zakljuci=storitev.lahko_zakljuci(current_user, prijava))
+                           lahko_zakljuci=storitev.lahko_zakljuci(current_user, prijava),
+                           komentarji=komentarji, komentar=ObrazecKomentar(),
+                           lahko_komentira=storitev_komentarjev.lahko_komentira(current_user, prijava))
+
+
+@bp.post("/<int:id_prijave>/komentarji")
+@login_required
+def komentar(id_prijave):
+    """Doda komentar (US-09). Kdo sme komentirati, določa vloga v prijavi, zato to preveri storitev."""
+    obrazec = ObrazecKomentar()
+    if not obrazec.validate_on_submit():
+        for napake in obrazec.errors.values():
+            for napaka in napake:
+                flash(napaka, "napaka")
+    else:
+        try:
+            storitev_komentarjev.dodaj(current_user, id_prijave, obrazec.besedilo.data)
+            flash("Komentar je dodan.", "uspeh")
+        except PoslovnaNapaka as e:
+            flash(e.sporocilo, "napaka")
+    return redirect(url_for("prijave.podrobnosti", id_prijave=id_prijave, _anchor="komentarji"))
 
 
 @bp.post("/<int:id_prijave>/prevzem")

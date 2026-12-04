@@ -78,7 +78,10 @@ vedno navedi število uspešnih, padlih in preskočenih testov. V CI (job `test`
 - **Testi:** datoteka `test_<podrocje>.py` in funkcija `test_<kaj>_<pricakovan_izid>`. Podatke pripravi s pomočniki
   iz `conftest.py` (`ustvari_uporabnika`, `prijavi`, `ustvari_opremo`, ...). Za vsak sprejemni kriterij napiši vsaj en
   test, tudi za zavrnitev (403 ali sporočilo napake in nespremenjena baza, npr. `stevilo_vrstic`).
-- **Nova tabela:** dodaj jo v `001-schema.sql` in v seznam `TABELE` v `conftest.py` (glej zaščitene datoteke).
+- **Nova tabela:** dodaj jo v `001-schema.sql` in v seznam `TABELE` v `conftest.py` (glej zaščitene datoteke). Za obstoječe
+  baze (lokalna, Railway) dodaj še idempotentno migracijo `backend/sql/NNN-<ime>.sql`.
+- **Urejanje datotek:** uporabljaj orodji Edit/Write, ne Python ali `sed` skript. Poti Windows vsebujejo `\`, ki ga skripte
+  razumejo kot ubežni znak (npr. `\b` v `8.4\bin`). Po urejanju preveri `git diff`.
 
 ## Skills (`.claude/skills/`)
 
