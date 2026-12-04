@@ -44,3 +44,6 @@ desktop.ini
 
 # --- Lokalne SQL skripte z gesli ---
 backend/sql/local-*.sql
+
+# --- Lokalni zapiski (navodila naloge) ---
+navodila.md
