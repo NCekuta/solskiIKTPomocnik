@@ -18,9 +18,9 @@
 
 ## T3 Testi API (skill `pisanje-testov`)
 
-- [ ] T3.1 `backend/tests/test_api.py`: M1 (ključ, izklopljen API, deaktiviran račun).
-- [ ] T3.2 M2 (pravice agentovega računa, baza nespremenjena) in M3 (neveljaven vnos → 400).
-- [ ] T3.3 Uspešni klici vseh končnih točk, 404.
+- [x] T3.1 `backend/tests/test_api.py`: M1 (ključ, izklopljen API, deaktiviran račun, seja brskalnika, CSRF).
+- [x] T3.2 M2 (pravice agentovega računa, baza nespremenjena) in M3 (neveljaven vnos → 400).
+- [x] T3.3 Uspešni klici vseh končnih točk, 404.
 
 ## T4 MCP strežnik (`plan.md` B1)
 
