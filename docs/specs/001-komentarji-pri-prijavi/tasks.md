@@ -50,8 +50,8 @@
 
 ## T8 Dokumentacija (`plan.md` §8)
 
-- [ ] T8.1 `docs/03-podatkovni-model.md`: entiteta `komentar_prijave`, ER diagram, razdelek o razširitvi.
-- [ ] T8.2 `README.md`: migracija `002` v »Zgradba kode« in navodilo za obstoječo bazo.
+- [x] T8.1 `docs/03-podatkovni-model.md`: entiteta `komentar_prijave`, ER diagram, razdelek o razširitvi.
+- [x] T8.2 `README.md`: migracija `002` v »Zgradba kode« in navodilo za obstoječo bazo.
 
 ## T9 Preverjanje in PR
 

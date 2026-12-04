@@ -2,7 +2,7 @@
 
 ## Zasnova podatkovne baze
 
-Podatki bodo shranjeni v relacijski podatkovni bazi MySQL. Osnovni model za prvo delujočo različico vsebuje pet povezanih entitet: uporabnika, učilnico, opremo, rezervacijo in prijavo težave.
+Podatki bodo shranjeni v relacijski podatkovni bazi MySQL. Osnovni model za prvo delujočo različico vsebuje pet povezanih entitet: uporabnika, učilnico, opremo, rezervacijo in prijavo težave. Nadgradnja F09 doda šesto entiteto, komentar prijave.
 
 Vsaka entiteta je predstavljena s svojo tabelo. Povezave se vzpostavijo s tujimi ključi, zato se na primer pri rezervaciji shrani identifikator opreme, ne pa kopija njenega naziva.
 
@@ -105,6 +105,23 @@ Vsaj eno od polj `oprema_id` in `ucilnica_id` mora biti izpolnjeno. Če sta izpo
 
 Prijava ni nujno povezana z rezervacijo. Učitelj lahko prijavi napako tudi na opremi, ki je ni rezerviral, ali težavo z omrežjem v učilnici.
 
+## 6. Komentar prijave – tabela `komentar_prijave`
+
+Nadgradnja F09 ([US-09](05-uporabniske-zgodbe.md#us-09-komentarji-pri-prijavi), specifikacija
+[001](specs/001-komentarji-pri-prijavi/spec.md)). Predstavlja sporočilo, ki ga udeleženec prijave doda k prijavi.
+
+| Polje | Tip | Obvezno | Namen in omejitve |
+| --- | --- | --- | --- |
+| `id` | INT | Da | PK, samodejno povečevanje |
+| `prijava_id` | INT | Da | FK → `prijava_tezave.id`; prijava, ki ji komentar pripada |
+| `avtor_id` | INT | Da | FK → `uporabnik.id`; prijavitelj, odgovorni skrbnik ali administrator |
+| `besedilo` | VARCHAR(2000) | Da | Neprazno besedilo (CHECK), največ 2000 znakov |
+| `ustvarjen_ob` | DATETIME | Da | Čas oddaje v UTC |
+
+Komentarjev se ne ureja in ne briše. Komentar se lahko doda samo nerešeni prijavi; to pravilo in pravice avtorja preverja
+zaledje ob zaklenjenem zapisu prijave, da komentar ne nastane po sočasnem zaključku. Indeks
+`(prijava_id, ustvarjen_ob, id)` podpira prikaz komentarjev prijave po času oddaje.
+
 ## Povezave med entitetami
 
 | Povezava | Razmerje | Pomen |
@@ -117,6 +134,8 @@ Prijava ni nujno povezana z rezervacijo. Učitelj lahko prijavi napako tudi na o
 | Uporabnik → prijava kot skrbnik | 1 : N, neobvezno na strani prijave | Skrbnik lahko obravnava več prijav; nova prijava še nima skrbnika. |
 | Oprema → prijava | 1 : N, neobvezno na strani prijave | Oprema ima lahko več prijav; prijava učilnične težave lahko nima izbrane opreme. |
 | Učilnica → prijava | 1 : N, neobvezno na strani prijave | Učilnica ima lahko več prijav; prijava samo na opremi lahko nima izbrane učilnice. |
+| Prijava → komentar | 1 : N | Prijava ima lahko več komentarjev; vsak komentar pripada eni prijavi. |
+| Uporabnik → komentar | 1 : N | Uporabnik lahko napiše več komentarjev; vsak ima enega avtorja. |
 
 ## Osnutek podatkovnega modela
 
@@ -132,6 +151,8 @@ erDiagram
     UPORABNIK o|--o{ PRIJAVA_TEZAVE : obravnava
     OPREMA o|--o{ PRIJAVA_TEZAVE : napaka
     UCILNICA o|--o{ PRIJAVA_TEZAVE : prostor
+    PRIJAVA_TEZAVE ||--o{ KOMENTAR_PRIJAVE : komentarji
+    UPORABNIK ||--o{ KOMENTAR_PRIJAVE : napise
 
     UPORABNIK {
         int id PK
@@ -167,6 +188,13 @@ erDiagram
         int ucilnica_id FK
         string status
         string resitev
+    }
+    KOMENTAR_PRIJAVE {
+        int id PK
+        int prijava_id FK
+        int avtor_id FK
+        string besedilo
+        datetime ustvarjen_ob
     }
 ```
 
@@ -214,10 +242,11 @@ Poleg primarnih in enoličnih ključev so predvideni indeksi za najpogostejše p
 - `rezervacija(uporabnik_id, zacetek)` za uporabnikov seznam rezervacij;
 - `prijava_tezave(prijavitelj_id, ustvarjena_ob)` za uporabnikov seznam prijav;
 - `prijava_tezave(status, ustvarjena_ob)` za pregled čakajočih prijav;
-- `prijava_tezave(skrbnik_id, status)` za delo odgovornega skrbnika.
+- `prijava_tezave(skrbnik_id, status)` za delo odgovornega skrbnika;
+- `komentar_prijave(prijava_id, ustvarjen_ob, id)` za prikaz komentarjev prijave.
 
 ## Možnost kasnejše razširitve
 
-Osnovni model podpira MVP. Pri nadaljnjem razvoju se lahko dodata tabeli `komentar_prijave` in `priponka_prijave`, povezani s prijavo in avtorjem. Za dejanski prevzem in vračilo opreme se rezervacija razširi s časoma prevzema in vračila. Za e-poštna obvestila se lahko doda evidenca pošiljanja, statistika pa se izračuna iz rezervacij in prijav.
+Osnovni model podpira MVP. Tabela `komentar_prijave` je že dodana (F09, razdelek 6). Pri nadaljnjem razvoju se lahko doda tabela `priponka_prijave`, povezana s prijavo in avtorjem. Za dejanski prevzem in vračilo opreme se rezervacija razširi s časoma prevzema in vračila. Za e-poštna obvestila se lahko doda evidenca pošiljanja, statistika pa se izračuna iz rezervacij in prijav.
 
 Te razširitve niso del osnovnih petih tabel prve različice.

@@ -6,7 +6,7 @@
 
 Spletna aplikacija za **rezervacijo skupne šolske IKT-opreme** (prenosniki, projektorji, kompleti tablic) ter **prijavo in obravnavo tehničnih težav** znotraj ene šole.
 
-Narejen je celoten obseg MVP: prijava in vloge (učitelj, IKT skrbnik, administrator), upravljanje uporabnikov, učilnic in opreme, preverjanje razpoložljivosti, rezervacija brez prekrivanja terminov, pregled in preklic rezervacij, prijava težav, njihova obravnava (prevzem, zaključek, prerazporeditev) ter označevanje nedelujoče opreme.
+Narejen je celoten obseg MVP: prijava in vloge (učitelj, IKT skrbnik, administrator), upravljanje uporabnikov, učilnic in opreme, preverjanje razpoložljivosti, rezervacija brez prekrivanja terminov, pregled in preklic rezervacij, prijava težav, njihova obravnava (prevzem, zaključek, prerazporeditev) ter označevanje nedelujoče opreme. Od nadgradenj so narejeni komentarji pri prijavi (F09, US-09).
 
 Uporabljene tehnologije: Python 3 s Flaskom, MySQL 8.4, Jinja predloge, Flask-Login in Flask-WTF.
 
@@ -60,6 +60,13 @@ Nato skripto izvedi kot uporabnik `root`:
 
 Skripta izbriše in na novo ustvari bazi `solski_ikt` (glavna) in `solski_ikt_test` (za teste), ustvari uporabnika `solski_ikt_app` in naloži shemo iz `backend/sql/001-schema.sql`. Datoteke `local-*.sql` so v `.gitignore`, ker vsebujejo geslo.
 
+**Obstoječa baza:** če je bila baza ustvarjena pred dodajanjem komentarjev, nanjo izvedi še migracijo
+(enako velja za produkcijsko bazo na Railwayu):
+
+```powershell
+& "C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe" -u root -p solski_ikt -e "source backend/sql/002-komentar-prijave.sql"
+```
+
 ### 4. Prvi administrator
 
 ```powershell
@@ -98,7 +105,7 @@ Testi z bazo uporabljajo ločeno bazo `solski_ikt_test` in jo pred vsakim testom
 | `backend/app/repositories/` | SQL-poizvedbe s parametri `%s` |
 | `backend/app/obrazci.py` | Obrazci Flask-WTF z zaščito CSRF |
 | `backend/app/cli.py` | Ukaz `create-admin` |
-| `backend/sql/` | Shema baze in pripravljalna skripta |
+| `backend/sql/` | Shema baze (`001-schema.sql`), migracije za obstoječe baze (`002-...`) in pripravljalna skripta |
 | `backend/tests/` | Testi (pytest) |
 | `frontend/templates/`, `frontend/static/` | Jinja predloge in CSS |
 | `docs/` | Projektna dokumentacija |
