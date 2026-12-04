@@ -44,4 +44,4 @@
 ## T7 Preverjanje in PR
 
 - [x] T7.1 `ruff check backend mcp-server`, `djlint`, `pytest -rs`, `pytest mcp-server/tests`.
-- [ ] T7.2 PR prek GitHub MCP, CI zelen.
+- [x] T7.2 PR prek GitHub MCP, CI zelen.
