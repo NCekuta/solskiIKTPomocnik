@@ -80,6 +80,11 @@ vedno navedi število uspešnih, padlih in preskočenih testov. V CI (job `test`
   test, tudi za zavrnitev (403 ali sporočilo napake in nespremenjena baza, npr. `stevilo_vrstic`).
 - **Nova tabela:** dodaj jo v `001-schema.sql` in v seznam `TABELE` v `conftest.py` (glej zaščitene datoteke).
 
+## Skills (`.claude/skills/`)
+
+- `nova-funkcionalnost`: nova stran ali končna točka skozi vse sloje (repozitorij → storitev → obrazec → pot → predloga).
+- `pisanje-testov`: testi po konvencijah projekta (fixture, kaj testirati) in predloga testnega modula.
+
 ## Git
 
 - Nikoli ne delaj neposredno na `main`. Ime veje je `<tip>/<kratek-opis>`, tip pa je `feat`, `fix`, `docs`, `test` ali `ci`.
