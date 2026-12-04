@@ -7,6 +7,11 @@
         "Authorization": "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}",
         "X-MCP-Toolsets": "repos,issues,pull_requests,actions"
       }
+    },
+    "ikt-pomocnik": {
+      "type": "stdio",
+      "command": "venv/Scripts/python.exe",
+      "args": ["mcp-server/streznik.py"]
     }
   }
 }

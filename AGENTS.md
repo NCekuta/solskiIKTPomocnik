@@ -20,6 +20,7 @@ Vsi ukazi se izvedejo v korenski mapi projekta. Okolje je Windows (PowerShell), 
 | Vsi testi | `python -m pytest -rs` |
 | En test | `python -m pytest backend/tests/test_prijave.py::test_prijava_samo_na_ucilnico` |
 | Pokritost (kot v CI) | `python -m pytest --cov=app --cov-report=term` |
+| MCP strežnik | namestitev `python -m pip install -r mcp-server/requirements.txt`, lint `python -m ruff check mcp-server`, testi `python -m pytest mcp-server/tests` |
 
 Frontend nima ločenega builda: to so Jinja predloge in CSS, ki jih izriše Flask. Za frontend je zato edini senzor djLint.
 
@@ -33,6 +34,8 @@ vedno navedi število uspešnih, padlih in preskočenih testov. V CI (job `test`
 | --- | --- |
 | `backend/app/__init__.py` | `create_app()`, registracija blueprintov, strani z napakami |
 | `backend/app/{auth,oprema,rezervacije,prijave,statistika,admin}.py` | Poti (Flask blueprinti): tanke, brez SQL in poslovnih pravil |
+| `backend/app/api.py` | JSON API `/api/...` z API ključem za MCP strežnik (ADR-0007); kliče iste storitve kot strani |
+| `mcp-server/` | MCP strežnik (Python SDK, stdio): orodja in viri nad API-jem; `README.md` opisuje zagon |
 | `backend/app/services/` | Poslovna pravila, preverjanje pravic, transakcije |
 | `backend/app/repositories/` | Samo SQL-poizvedbe, ena datoteka na tabelo |
 | `backend/app/obrazci.py` | Obrazci Flask-WTF (CSRF) |
@@ -90,10 +93,11 @@ vedno navedi število uspešnih, padlih in preskočenih testov. V CI (job `test`
 
 ## MCP (`.mcp.json`)
 
-- `github`: oddaljeni GitHub MCP strežnik (repozitorij, issueji, pull requesti, GitHub Actions). Uporabi ga za
-  odpiranje PR-jev, branje issueov in preverjanje, ali je cevovod CI zelen. Repozitorij je `NCekuta/solskiIKTPomocnik`
-  (fork od `hmerih22/solskiIKTPomocnik`); PR-je odpiraj vedno v `NCekuta/solskiIKTPomocnik`, veja `main`.
+- `github`: GitHub MCP strežnik za PR-je, issueje in stanje CI. PR-je odpiraj vedno v `NCekuta/solskiIKTPomocnik`
+  (fork od `hmerih22/solskiIKTPomocnik`), veja `main`.
 - Žeton se prebere iz okoljske spremenljivke `GITHUB_PERSONAL_ACCESS_TOKEN` in ni zapisan v repozitoriju.
+- `ikt-pomocnik`: lasten strežnik (`mcp-server/`) za **uporabo** aplikacije (oprema, prijave, statistika). Deluje kot
+  agentov račun (IKT skrbnik) in potrebuje zagnan backend; ključ je v `mcp-server/.env`. Pisalna orodja so v `ask`.
 - Združevanje PR-ja prek MCP je prepovedano (deny), spreminjanje datotek neposredno na GitHubu pa zahteva potrditev.
 
 ## Git

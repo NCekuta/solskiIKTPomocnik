@@ -31,9 +31,9 @@
 
 ## T5 Konfiguracija agenta in CI (`plan.md` B2)
 
-- [ ] T5.1 `.mcp.json` in `.claude/settings.json` (strežnik, pisalna orodja v `ask`).
-- [ ] T5.2 `AGENTS.md`: MCP, struktura, ukazi.
-- [ ] T5.3 `.github/workflows/ci-cd.yml`: lint in testi `mcp-server`.
+- [x] T5.1 `.mcp.json` in `.claude/settings.json` (strežnik, pisalna orodja v `ask`).
+- [x] T5.2 `AGENTS.md`: MCP, struktura, ukazi (150 vrstic).
+- [x] T5.3 `.github/workflows/ci-cd.yml`: lint in testi `mcp-server`.
 
 ## T6 Dokumentacija in demonstracija
 
