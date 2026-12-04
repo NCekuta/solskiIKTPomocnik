@@ -82,6 +82,53 @@ def zakljuci(k, id_prijave, resitev, cas):
     return k.rowcount
 
 
+# --- Statistika (US-12): časi od in do sta UTC, interval je [od, do) ---------
+
+def stevilo_oddanih(k, od, do):
+    """Število prijav, oddanih v obdobju (vsaka prijava enkrat)."""
+    k.execute(
+        "SELECT COUNT(*) AS stevilo FROM prijava_tezave WHERE ustvarjena_ob >= %s AND ustvarjena_ob < %s",
+        (od, do),
+    )
+    return k.fetchone()["stevilo"]
+
+
+def stevilo_po_opremi(k, od, do):
+    """Oprema z vsaj eno prijavo, oddano v obdobju, in število teh prijav."""
+    k.execute(
+        "SELECT o.id, o.naziv, o.inventarna_stevilka, COUNT(*) AS stevilo"
+        " FROM prijava_tezave p JOIN oprema o ON o.id = p.oprema_id"
+        " WHERE p.ustvarjena_ob >= %s AND p.ustvarjena_ob < %s"
+        " GROUP BY o.id, o.naziv, o.inventarna_stevilka"
+        " ORDER BY stevilo DESC, o.naziv, o.id",
+        (od, do),
+    )
+    return k.fetchall()
+
+
+def stevilo_po_ucilnicah(k, od, do):
+    """Učilnice z vsaj eno prijavo v obdobju (učilnica, zapisana v prijavi)."""
+    k.execute(
+        "SELECT u.id, u.oznaka, u.naziv, COUNT(*) AS stevilo"
+        " FROM prijava_tezave p JOIN ucilnica u ON u.id = p.ucilnica_id"
+        " WHERE p.ustvarjena_ob >= %s AND p.ustvarjena_ob < %s"
+        " GROUP BY u.id, u.oznaka, u.naziv"
+        " ORDER BY stevilo DESC, u.oznaka, u.id",
+        (od, do),
+    )
+    return k.fetchall()
+
+
+def cas_resevanja(k, od, do):
+    """Število prijav, zaključenih v obdobju, in povprečni čas reševanja v sekundah (ali None)."""
+    k.execute(
+        "SELECT COUNT(*) AS stevilo, AVG(TIMESTAMPDIFF(SECOND, ustvarjena_ob, resena_ob)) AS povprecje"
+        " FROM prijava_tezave WHERE status = 'resena' AND resena_ob >= %s AND resena_ob < %s",
+        (od, do),
+    )
+    return k.fetchone()
+
+
 def prerazporedi(k, id_prijave, id_skrbnika):
     """Zamenja odgovornega skrbnika; čas prvega prevzema ostane nespremenjen."""
     k.execute(

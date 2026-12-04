@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% import "_makri.html" as m with context %}
+{% block naslov %}Statistika{% endblock %}
+{% block vsebina %}
+  <h1>Statistika uporabe in težav</h1>
+
+  <section class="kartica">
+    <form method="get" action="{{ url_for('statistika.pregled') }}" novalidate>
+      <div class="vrstica-polj">
+        {{ m.polje(obrazec.od, min="2000-01-01", max="2100-12-31") }}
+        {{ m.polje(obrazec.do, min="2000-01-01", max="2100-12-31") }}
+        <div class="polje polje-gumb">{{ obrazec.potrdi(class="gumb") }}</div>
+      </div>
+    </form>
+    <p class="namig">Oba datuma sta vključena. Rezervacije se štejejo po začetku, prijave po času oddaje,
+      čas reševanja pa za prijave, zaključene v obdobju.</p>
+  </section>
+
+  {% if statistika %}
+    {% set s = statistika %}
+    <h2 id="obdobje">Obdobje {{ s.od.strftime("%d. %m. %Y") }} – {{ s.do.strftime("%d. %m. %Y") }}</h2>
+
+    <div class="mreza">
+      <section class="kartica stevec">
+        <span class="stevilka" id="stevilo-rezervacij">{{ s.stevilo_rezervacij }}</span>rezervacij
+      </section>
+      <section class="kartica stevec">
+        <span class="stevilka" id="stevilo-prijav">{{ s.stevilo_prijav }}</span>prijav težav
+      </section>
+      <section class="kartica stevec">
+        <span class="stevilka" id="stevilo-resenih">{{ s.stevilo_resenih }}</span>rešenih prijav
+      </section>
+      <section class="kartica stevec">
+        <span class="stevilka" id="povprecni-cas">
+          {% if s.povprecje_sekund is none %}Ni podatkov{% else %}{{ oblikuj_trajanje(s.povprecje_sekund) }}{% endif %}
+        </span>povprečni čas reševanja
+        {% if s.povprecje_sekund is not none %}<br><small>iz {{ s.stevilo_resenih }} rešenih prijav</small>{% endif %}
+      </section>
+    </div>
+
+    <section class="kartica" id="uporaba-opreme">
+      <h2>Uporaba opreme</h2>
+      {% if s.uporaba_opreme %}
+        <div class="tabela-ovoj">
+          <table class="tabela">
+            <thead>
+              <tr><th>Oprema</th><th>Inventarna številka</th><th class="desno">Rezervacije</th></tr>
+            </thead>
+            <tbody>
+              {% for o in s.uporaba_opreme %}
+                <tr><td>{{ o.naziv }}</td><td>{{ o.inventarna_stevilka }}</td><td class="desno">{{ o.stevilo }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="prazno">Ni evidentirane opreme.</p>
+      {% endif %}
+    </section>
+
+    <div class="mreza mreza-2">
+      <section class="kartica" id="tezave-oprema">
+        <h2>Težave po opremi</h2>
+        {% if s.tezave_po_opremi %}
+          <div class="tabela-ovoj">
+            <table class="tabela">
+              <thead>
+                <tr><th>Oprema</th><th class="desno">Prijave</th></tr>
+              </thead>
+              <tbody>
+                {% for o in s.tezave_po_opremi %}
+                  <tr><td>{{ o.naziv }}<br><small>{{ o.inventarna_stevilka }}</small></td><td class="desno">{{ o.stevilo }}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="prazno">Ni prijav v izbranem obdobju.</p>
+        {% endif %}
+      </section>
+
+      <section class="kartica" id="tezave-ucilnice">
+        <h2>Težave po učilnicah</h2>
+        {% if s.tezave_po_ucilnicah %}
+          <div class="tabela-ovoj">
+            <table class="tabela">
+              <thead>
+                <tr><th>Učilnica</th><th class="desno">Prijave</th></tr>
+              </thead>
+              <tbody>
+                {% for u in s.tezave_po_ucilnicah %}
+                  <tr><td>{{ u.oznaka }} – {{ u.naziv }}</td><td class="desno">{{ u.stevilo }}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="prazno">Ni prijav v izbranem obdobju.</p>
+        {% endif %}
+      </section>
+    </div>
+  {% endif %}
+{% endblock %}

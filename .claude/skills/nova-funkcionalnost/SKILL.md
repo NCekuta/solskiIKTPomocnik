@@ -60,6 +60,9 @@ storitvi. Tako pravilo obstaja samo enkrat. Vloge preverjaj z `uporabnik.je_skrb
 - Razred `Obrazec<Ime>(FlaskForm)`. Za besedilna polja uporabi `filters=[_ocisti]` in `DataRequired(OBVEZNO)`,
   dodaj še `Length(max=...)`, ki ustreza stolpcu v shemi.
 - Gumb brez polj (npr. »Prevzemi«) uporabi obstoječi `ObrazecPrazen` (samo zaščita CSRF).
+- Za polja z obliko (datum, število) uporabi `InputRequired`, ne `DataRequired`: `DataRequired` ob neveljavnem
+  vnosu izbriše napako oblike (npr. »Neveljaven datum.«) in prikaže samo »polje je obvezno«. Vzorec: `ObrazecObdobje`.
+- Obrazec za filtriranje (GET, samo branje) ima `class Meta: csrf = False` in se ustvari z `formdata=request.args`.
 
 ## 4. Pot: `backend/app/<modul>.py`
 
@@ -108,6 +111,13 @@ Uporabi skill **`pisanje-testov`**. Vsak sprejemni kriterij mora imeti vsaj en t
 
 - Če delaš po `docs/specs/NNN-*/tasks.md`, opravljene naloge označi z `[x]`.
 - Nov modul dodaj v tabelo »Zgradba kode« v `README.md`.
+
+## Hook in uvozi
+
+Hook za lint se zažene po **vsakem** urejanju. Če uvoz in njegovo prvo uporabo dodaš v dveh ločenih urejanjih, hook
+za vmesno stanje javi `F401` (uvoz brez uporabe) ali `F821` (uporaba brez uvoza). To ni napaka v kodi: dokončaj drugo
+urejanje in nato poženi `python -m ruff check backend`, ki mora biti čist. Če je mogoče, uvoz in uporabo spremeni
+v istem urejanju.
 
 ## 8. Preverjanje (obvezno)
 

@@ -19,6 +19,11 @@ def zdaj_utc():
     return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
+def danes_lokalno():
+    """Današnji datum v lokalnem času (npr. za privzeto obdobje statistike)."""
+    return datetime.now(LOKALNI_PAS).date()
+
+
 def v_utc(lokalni):
     """Lokalni čas iz obrazca (naiven, Europe/Ljubljana) pretvori v naiven UTC."""
     if lokalni is None:

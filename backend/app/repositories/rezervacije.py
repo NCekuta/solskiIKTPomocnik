@@ -90,6 +90,24 @@ def preklici(k, id_rezervacije, id_preklicatelja, razlog, cas):
     return k.rowcount
 
 
+def stevilo_po_opremi(k, od, do):
+    """Vsa oprema s številom aktivnih rezervacij, ki se začnejo v [od, do) (US-12).
+
+    LEFT JOIN obdrži tudi opremo brez rezervacij (stevilo = 0). Pogoji za
+    rezervacijo so v ON, ne v WHERE, sicer bi taka oprema izpadla.
+    """
+    k.execute(
+        "SELECT o.id, o.naziv, o.inventarna_stevilka, COUNT(r.id) AS stevilo"
+        " FROM oprema o"
+        " LEFT JOIN rezervacija r ON r.oprema_id = o.id AND r.status = 'aktivna'"
+        "   AND r.zacetek >= %s AND r.zacetek < %s"
+        " GROUP BY o.id, o.naziv, o.inventarna_stevilka"
+        " ORDER BY stevilo DESC, o.naziv, o.id",
+        (od, do),
+    )
+    return k.fetchall()
+
+
 def vse(k, samo_prihodnje_od=None):
     """Vse rezervacije; če je podan čas, samo tiste, ki se končajo po njem."""
     if samo_prihodnje_od is None:

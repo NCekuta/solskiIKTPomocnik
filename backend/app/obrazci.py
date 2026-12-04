@@ -8,9 +8,9 @@ zavrne tudi vnos, ki vsebuje samo presledke.
 """
 
 from flask_wtf import FlaskForm
-from wtforms import (BooleanField, DateTimeLocalField, EmailField, PasswordField, SelectField, StringField,
+from wtforms import (BooleanField, DateField, DateTimeLocalField, EmailField, PasswordField, SelectField, StringField,
                      SubmitField, TextAreaField)
-from wtforms.validators import DataRequired, Length, Optional, Regexp
+from wtforms.validators import DataRequired, InputRequired, Length, Optional, Regexp
 
 from .vloge import NAZIVI_VLOG
 
@@ -128,6 +128,29 @@ class ObrazecPrerazporeditev(FlaskForm):
     # Izbire (aktivni skrbniki) se nastavijo v poti.
     skrbnik_id = SelectField("Novi odgovorni skrbnik", coerce=int)
     potrdi = SubmitField("Prerazporedi")
+
+
+class PoljeDatum(DateField):
+    """Datum (<input type="date">) s slovenskim sporočilom ob neveljavnem vnosu."""
+
+    def __init__(self, label=None, validators=None, **kwargs):
+        super().__init__(label, validators, invalid_value_message="Neveljaven datum.", **kwargs)
+
+
+class ObrazecObdobje(FlaskForm):
+    """Obdobje statistike (US-12): vključujoča datuma v lokalnem času.
+
+    InputRequired (in ne DataRequired) preverja surov vnos: prazno polje dobi sporočilo »Vnesi ...«,
+    neveljaven datum pa obdrži »Neveljaven datum.« (DataRequired bi ga prepisal).
+    """
+
+    class Meta:
+        # Obrazec GET samo bere podatke, zato CSRF ni potreben.
+        csrf = False
+
+    od = PoljeDatum("Od", validators=[InputRequired("Vnesi začetni datum.")])
+    do = PoljeDatum("Do", validators=[InputRequired("Vnesi končni datum.")])
+    potrdi = SubmitField("Prikaži")
 
 
 class ObrazecKomentar(FlaskForm):

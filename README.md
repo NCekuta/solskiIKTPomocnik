@@ -6,7 +6,7 @@
 
 Spletna aplikacija za **rezervacijo skupne šolske IKT-opreme** (prenosniki, projektorji, kompleti tablic) ter **prijavo in obravnavo tehničnih težav** znotraj ene šole.
 
-Narejen je celoten obseg MVP: prijava in vloge (učitelj, IKT skrbnik, administrator), upravljanje uporabnikov, učilnic in opreme, preverjanje razpoložljivosti, rezervacija brez prekrivanja terminov, pregled in preklic rezervacij, prijava težav, njihova obravnava (prevzem, zaključek, prerazporeditev) ter označevanje nedelujoče opreme. Od nadgradenj so narejeni komentarji pri prijavi (F09, US-09).
+Narejen je celoten obseg MVP: prijava in vloge (učitelj, IKT skrbnik, administrator), upravljanje uporabnikov, učilnic in opreme, preverjanje razpoložljivosti, rezervacija brez prekrivanja terminov, pregled in preklic rezervacij, prijava težav, njihova obravnava (prevzem, zaključek, prerazporeditev) ter označevanje nedelujoče opreme. Od nadgradenj so narejeni komentarji pri prijavi (F09, US-09) in statistika uporabe in težav (F12, US-12).
 
 Uporabljene tehnologije: Python 3 s Flaskom, MySQL 8.4, Jinja predloge, Flask-Login in Flask-WTF.
 
@@ -101,6 +101,7 @@ Testi z bazo uporabljajo ločeno bazo `solski_ikt_test` in jo pred vsakim testom
 | `backend/app/auth.py` | Prijava, odjava, nalaganje uporabnika, dekorator `zahteva_vlogo` |
 | `backend/app/vloge.py` | Seznam vlog in njihovi nazivi |
 | `backend/app/admin.py` | Strani za administratorja (uporabniki) |
+| `backend/app/statistika.py` | Statistika uporabe opreme in težav za izbrano obdobje (US-12) |
 | `backend/app/services/` | Poslovna pravila (npr. preverjanje podatkov novega računa) |
 | `backend/app/repositories/` | SQL-poizvedbe s parametri `%s` |
 | `backend/app/obrazci.py` | Obrazci Flask-WTF z zaščito CSRF |

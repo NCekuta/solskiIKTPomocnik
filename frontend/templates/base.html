@@ -20,6 +20,7 @@
         <span class="meni-locilo" aria-hidden="true"></span>
         <a href="{{ url_for('rezervacije.vse') }}">Vse rezervacije</a>
         <a href="{{ url_for('prijave.vse') }}">Vse prijave</a>
+        {% if ima_pot('statistika.pregled') %}<a href="{{ url_for('statistika.pregled') }}">Statistika</a>{% endif %}
       {% endif %}
       {% if current_user.je_administrator %}
         <span class="meni-locilo" aria-hidden="true"></span>
